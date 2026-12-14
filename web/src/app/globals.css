@@ -1,0 +1,210 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Modo claro */
+  :root {
+    color-scheme: light;
+
+    --c-paper: 245 247 251;
+    --c-surface: 255 255 255;
+
+    --c-ink-900: 13 24 44;
+    --c-ink-800: 27 42 71;
+    --c-ink-700: 51 68 100;
+    --c-ink-600: 76 94 128;
+    --c-ink-500: 100 116 145;
+    --c-ink-400: 138 153 181;
+    --c-ink-300: 158 172 199;
+    --c-ink-100: 223 230 242;
+
+    --c-brand-50: 238 245 255;
+    --c-brand-100: 219 234 254;
+    --c-brand-200: 186 215 253;
+    --c-brand-700: 18 76 181;
+
+    --shadow-card: 0 1px 2px rgb(13 24 44 / 0.04), 0 6px 18px -6px rgb(13 24 44 / 0.07);
+    --shadow-pop: 0 8px 24px -6px rgb(21 90 209 / 0.35);
+
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  /* Modo oscuro */
+  html.dark {
+    color-scheme: dark;
+
+    --c-paper: 10 16 29;
+    --c-surface: 17 26 46;
+
+    --c-ink-900: 241 245 252;
+    --c-ink-800: 218 227 242;
+    --c-ink-700: 184 198 222;
+    --c-ink-600: 156 173 204;
+    --c-ink-500: 132 150 184;
+    --c-ink-400: 102 120 156;
+    --c-ink-300: 84 102 138;
+    --c-ink-100: 33 48 79;
+
+    --c-brand-50: 21 38 74;
+    --c-brand-100: 28 52 102;
+    --c-brand-200: 42 78 148;
+    --c-brand-700: 110 176 255;
+
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.35), 0 8px 24px -8px rgb(0 0 0 / 0.45);
+    --shadow-pop: 0 8px 26px -6px rgb(29 108 232 / 0.45);
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink-900 antialiased transition-colors duration-150;
+    background-image:
+      radial-gradient(56rem 28rem at 95% -8%, rgb(29 108 232 / 0.08), transparent 60%),
+      radial-gradient(42rem 22rem at -8% 0%, rgb(68 158 255 / 0.06), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  html.dark body {
+    background-image:
+      radial-gradient(56rem 28rem at 95% -8%, rgb(29 108 232 / 0.16), transparent 60%),
+      radial-gradient(42rem 22rem at -8% 0%, rgb(18 61 145 / 0.18), transparent 60%);
+  }
+
+  ::selection {
+    background-color: rgb(29 108 232 / 0.22);
+    color: rgb(var(--c-ink-900));
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: rgb(29 108 232);
+  }
+
+  /* En modo oscuro, las clases utilitarias bg-white de tarjetas adoptan la superficie oscura */
+  html.dark .bg-white {
+    background-color: rgb(var(--c-surface));
+  }
+  html.dark .bg-white\/80 {
+    background-color: rgb(var(--c-surface) / 0.85);
+  }
+  html.dark .bg-white\/60 {
+    background-color: rgb(var(--c-surface) / 0.65);
+  }
+
+  /* Adaptación de badges semánticos en modo oscuro para mantener contraste AA */
+  html.dark .bg-emerald-50,
+  html.dark .bg-emerald-100 {
+    background-color: rgb(6 78 59 / 0.45);
+  }
+  html.dark .text-emerald-700,
+  html.dark .text-emerald-600 {
+    color: rgb(110 231 183);
+  }
+  html.dark .bg-amber-50,
+  html.dark .bg-amber-100 {
+    background-color: rgb(120 53 15 / 0.45);
+  }
+  html.dark .text-amber-700,
+  html.dark .text-amber-800,
+  html.dark .text-amber-900 {
+    color: rgb(252 211 77);
+  }
+  html.dark .bg-sky-50,
+  html.dark .bg-sky-100 {
+    background-color: rgb(12 74 110 / 0.45);
+  }
+  html.dark .text-sky-700,
+  html.dark .text-sky-800 {
+    color: rgb(125 211 252);
+  }
+  html.dark .bg-red-50,
+  html.dark .bg-red-100 {
+    background-color: rgb(127 29 29 / 0.45);
+  }
+  html.dark .text-red-600,
+  html.dark .text-red-700 {
+    color: rgb(252 165 165);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Panel lateral del carrito */
+dialog.sheet {
+  margin: 0 0 0 auto;
+  padding: 0;
+  height: 100dvh;
+  max-height: none;
+  width: min(100%, 27rem);
+  border: 0;
+  border-left: 1px solid rgb(var(--c-ink-100));
+  background: rgb(var(--c-surface));
+  color: rgb(var(--c-ink-900));
+  box-shadow: -20px 0 48px -16px rgb(10 16 29 / 0.32);
+  translate: 100% 0;
+  transition:
+    translate 0.24s cubic-bezier(0.32, 0.72, 0, 1),
+    overlay 0.24s allow-discrete,
+    display 0.24s allow-discrete;
+}
+dialog.sheet[open] {
+  translate: 0 0;
+}
+@starting-style {
+  dialog.sheet[open] {
+    translate: 100% 0;
+  }
+}
+dialog.sheet::backdrop {
+  background: rgb(10 16 29 / 0.48);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  transition:
+    opacity 0.22s cubic-bezier(0.23, 1, 0.32, 1),
+    overlay 0.22s allow-discrete,
+    display 0.22s allow-discrete;
+}
+dialog.sheet[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  dialog.sheet[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* Efecto hover en tarjetas */
+@media (hover: hover) and (pointer: fine) {
+  .card-interactive {
+    transition:
+      transform 180ms cubic-bezier(0.23, 1, 0.32, 1),
+      box-shadow 180ms cubic-bezier(0.23, 1, 0.32, 1),
+      border-color 180ms ease;
+  }
+  .card-interactive:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Barra de scroll discreta */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--c-ink-300) / 0.6) transparent;
+}

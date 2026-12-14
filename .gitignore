@@ -1,0 +1,27 @@
+# Dependencias y builds web
+node_modules/
+.next/
+out/
+.expo/
+.vercel/
+dist/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Variables de entorno y secretos (NUNCA subir a Git)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.jks
+*.keystore
+
+# Logs y archivos de editor / SO
+*.log
+npm-debug.log*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
